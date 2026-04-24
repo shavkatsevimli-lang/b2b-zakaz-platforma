@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: b2b-zakaz-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    plan: starter
+    autoDeploy: true
+    envVars:
+      - key: API_HOST
+        value: 0.0.0.0
+      - key: API_PORT
+        value: 4300
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: TOKEN_SECRET
+        generateValue: true
+      - key: TOKEN_TTL_HOURS
+        value: 336
+      - key: PGLITE
+        value: "true"
+      - key: PGLITE_DATA_DIR
+        value: /data/pglite
+    disk:
+      name: b2b-zakaz-data
+      mountPath: /data
+      sizeGB: 1

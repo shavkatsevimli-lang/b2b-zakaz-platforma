@@ -1,0 +1,21 @@
+{
+  "name": "b2b-zakaz-platforma",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Distribyutor uchun admin, magazin va dostavchik panelli B2B zakaz platforma MVP.",
+  "dependencies": {
+    "@electric-sql/pglite": "^0.4.4",
+    "@embedded-postgres/windows-x64": "^18.3.0-beta.17",
+    "embedded-postgres": "^18.3.0-beta.17",
+    "pg": "^8.20.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "start:web": "node server.js",
+    "start:api": "node backend/server.js",
+    "reset:demo": "powershell -ExecutionPolicy Bypass -File scripts/reset-demo-data.ps1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

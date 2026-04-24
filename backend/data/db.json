@@ -1,0 +1,97 @@
+{
+  "users": [
+    {
+      "id": "admin_1",
+      "role": "admin",
+      "name": "Asosiy admin",
+      "login": "admin",
+      "password": "admin123",
+      "active": true
+    }
+  ],
+  "stores": [
+    {
+      "id": "store_1",
+      "name": "Baraka Market",
+      "owner": "Jasur",
+      "phone": "+998901112233",
+      "password": "store123",
+      "active": true,
+      "firstLogin": false,
+      "resetRequested": false,
+      "resetApproved": false,
+      "location": "Toshkent, Chilonzor 12",
+      "points": 34,
+      "discount": 3
+    },
+    {
+      "id": "store_2",
+      "name": "Fayz Savdo",
+      "owner": "Madina",
+      "phone": "+998907778899",
+      "password": "store123",
+      "active": true,
+      "firstLogin": false,
+      "resetRequested": false,
+      "resetApproved": false,
+      "location": "Samarqand, Registon kochasi",
+      "points": 82,
+      "discount": 5
+    }
+  ],
+  "couriers": [
+    {
+      "id": "courier_1",
+      "name": "Ali dostavchik",
+      "login": "ali",
+      "password": "ali123",
+      "phone": "+998933334455",
+      "active": true
+    }
+  ],
+  "products": [
+    {
+      "id": "product_1",
+      "name": "Cola 1.5L",
+      "category": "Ichimlik",
+      "price": 12000,
+      "rating": 4.8,
+      "weeklySold": 128,
+      "bonus": 8,
+      "stock": 500,
+      "active": true
+    },
+    {
+      "id": "product_2",
+      "name": "Fanta 1.5L",
+      "category": "Ichimlik",
+      "price": 11500,
+      "rating": 4.7,
+      "weeklySold": 96,
+      "bonus": 6,
+      "stock": 500,
+      "active": true
+    },
+    {
+      "id": "product_3",
+      "name": "Baton shokolad",
+      "category": "Shirinlik",
+      "price": 4500,
+      "rating": 4.9,
+      "weeklySold": 160,
+      "bonus": 12,
+      "stock": 700,
+      "active": true
+    }
+  ],
+  "orders": [],
+  "notifications": [
+    {
+      "id": "notification_1",
+      "title": "Bugungi zakaz oynasi ochiq",
+      "body": "Kerakli tovarlarni belgilang, kechki dostavkaga ulguramiz.",
+      "date": "2026-04-23"
+    }
+  ],
+  "auditLogs": []
+}

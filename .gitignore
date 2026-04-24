@@ -1,0 +1,11 @@
+node_modules/
+backend/runtime/
+backend/.env
+*.log
+.gradle/
+.idea/
+build/
+app/build/
+flutter_app/.dart_tool/
+flutter_app/build/
+local.properties

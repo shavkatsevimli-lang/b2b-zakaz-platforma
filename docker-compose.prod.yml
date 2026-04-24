@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: b2b-zakaz-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: b2b_zakaz
+      POSTGRES_USER: b2b_user
+      POSTGRES_PASSWORD: strong_password
+    volumes:
+      - b2b_zakaz_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U b2b_user -d b2b_zakaz"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  b2b-zakaz-api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: b2b-zakaz-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - backend/.env.production
+    ports:
+      - "127.0.0.1:4300:4300"
+    volumes:
+      - b2b_zakaz_api:/data
+
+volumes:
+  b2b_zakaz_postgres:
+  b2b_zakaz_api:
+

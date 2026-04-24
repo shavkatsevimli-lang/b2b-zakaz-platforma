@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  b2b-zakaz-api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: b2b-zakaz-api
+    restart: unless-stopped
+    ports:
+      - "4300:4300"
+    environment:
+      API_HOST: 0.0.0.0
+      API_PORT: 4300
+      PUBLIC_BASE_URL: http://localhost:4300
+      CORS_ORIGIN: "*"
+      TOKEN_SECRET: change-me-in-production
+      TOKEN_TTL_HOURS: 336
+      PGLITE: "true"
+      PGLITE_DATA_DIR: /data/pglite
+    volumes:
+      - b2b_zakaz_data:/data
+
+volumes:
+  b2b_zakaz_data:
+
